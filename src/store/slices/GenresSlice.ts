@@ -1,29 +1,45 @@
-import { createSlice ,createAsyncThunk} from "@reduxjs/toolkit";
+import {
+  createSlice,
+  createAsyncThunk,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 import { filmsAPI } from "../../api/api";
+import type { IGenreType } from "../../shared/types";
 
-export const getGenresThunk =  createAsyncThunk(
+export const getGenresThunk = createAsyncThunk<Array<IGenreType>>(
   "getGenresThunk",
-  async (_, {dispatch}) => {
-    let response = await filmsAPI.getGenres()
-    dispatch(getGenres(response.data.genres))
+  async () => {
+    let response = await filmsAPI.getGenres();
+    return response.data.genres;
   }
-)
+);
 
+interface IGenresStateType {
+  genres: Array<IGenreType>;
+  isPending: boolean;
+}
 
-const initialState = {
+const initialState: IGenresStateType = {
   genres: [],
+  isPending: false,
 };
 
 const genresSlice = createSlice({
   name: "genresSlice",
   initialState,
-  reducers: {
-    getGenres(state, action) {
-      state.genres = action.payload;
-    },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(getGenresThunk.pending, (state) => {
+      state.isPending = true;
+    });
+    builder.addCase(
+      getGenresThunk.fulfilled,
+      (state: any, action: PayloadAction<Array<IGenreType>>) => {
+        state.isPending = false;
+        state.genres = action.payload;
+      }
+    );
   },
 });
 
-
-export const {getGenres} = genresSlice.actions
-export default genresSlice.reducer
+export default genresSlice.reducer;
