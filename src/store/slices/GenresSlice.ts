@@ -1,6 +1,13 @@
 import { createSlice ,createAsyncThunk} from "@reduxjs/toolkit";
 import { filmsAPI } from "../../api/api";
 
+export const getGenresThunk =  createAsyncThunk(
+  "getGenresThunk",
+  async (_, {dispatch}) => {
+    let response = await filmsAPI.getGenres()
+    dispatch(getGenres(response.data.genres))
+  }
+)
 
 
 const initialState = {

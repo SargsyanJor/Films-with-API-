@@ -10,7 +10,7 @@ class FilmsAPI {
   }
 
   getGenres() {
-    this.axiosConfig().get<IGetGenresResponseType>(
+     return this.axiosConfig().get<IGetGenresResponseType>(
       `/genre/movie/list?api_key=${this.#apiKey}&language=en-US`
     );
   }
