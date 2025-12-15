@@ -1,7 +1,14 @@
-import type { IGenreType } from "../shared/types"
+import type { IFilmsType, IGenreType } from "../shared/types";
 
 interface IGetGenresResponseType {
-    genres : Array<IGenreType>
+  genres: Array<IGenreType>;
 }
 
-export type {IGetGenresResponseType}
+interface IGetFilmsType {
+  page: number;
+  results: Array<IFilmsType>;
+  total_pages: number;
+  total_results: number;
+}
+
+export type { IGetGenresResponseType,IGetFilmsType };

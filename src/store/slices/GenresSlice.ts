@@ -9,7 +9,7 @@ import type { IGenreType } from "../../shared/types";
 export const getGenresThunk = createAsyncThunk<Array<IGenreType>>(
   "getGenresThunk",
   async () => {
-    let response = await filmsAPI.getGenres();
+    const response = await filmsAPI.getGenres();
     return response.data.genres;
   }
 );
@@ -38,7 +38,9 @@ const genresSlice = createSlice({
         state.isPending = false;
         state.genres = action.payload;
       }
+    
     );
+    
   },
 });
 
